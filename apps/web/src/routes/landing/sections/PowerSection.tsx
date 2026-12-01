@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { inView, rise, stagger } from "../../../shared/motion";
+import { publicPath } from "../../../shared/publicPath.ts";
 import { copy, diagramNodes, MONITOR_DEMO_SPANS } from "../data";
 import { ASK_HINTS, IMPLEMENT_HINTS, TheaterPanel } from "../theater";
 import {
@@ -230,7 +231,7 @@ export function PowerSection() {
             <div className="sh-power-theater">
               <img
                 className="sh-power-theater__wallpaper"
-                src="/images/theater/power-wallpaper.jpg"
+                src={publicPath("/images/theater/power-wallpaper.jpg")}
                 alt=""
                 aria-hidden
                 draggable={false}

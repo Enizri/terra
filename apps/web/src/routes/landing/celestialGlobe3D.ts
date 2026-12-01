@@ -1,6 +1,7 @@
 import type { MeshStandardMaterial, WebGLRenderer } from "three";
+import { publicPath } from "../../shared/publicPath.ts";
 
-const MODEL_URL = "/terra/models/celestial-globe-sphere.glb";
+const MODEL_URL = publicPath("/terra/models/celestial-globe-sphere.glb");
 
 export type CelestialGlobeFrame = {
   width: number;

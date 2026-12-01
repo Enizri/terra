@@ -1,4 +1,6 @@
-export const IMG = "/terra/images";
+import { publicPath } from "../../shared/publicPath.ts";
+
+export const IMG = publicPath("/terra/images");
 
 /** Repo whose real frontend the theater previews live (via terra serve). */
 export const REPO_URL = "github.com/usememos/memos";
@@ -262,8 +264,8 @@ export const copy = {
   /** Capture of one full pass of the scripted hero's inner card: scan, map,
       preview, and the closing chat. Poster-first — see `HeroDemo`. */
   heroDemo: {
-    src: "/videos/landing/workspace-demo.mp4",
-    poster: "/videos/landing/workspace-demo-poster.jpg",
+    src: publicPath("/videos/landing/workspace-demo.mp4"),
+    poster: publicPath("/videos/landing/workspace-demo-poster.jpg"),
     play: "Play the Terra workspace demo",
     alt: "The Terra workspace showing the mapped architecture of the memos repository",
     caption: "A scripted walkthrough: load a repo, explore its map, open the app preview, and ask for a change.",

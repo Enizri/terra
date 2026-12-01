@@ -1,0 +1,55 @@
+# Publish the landing site. Project Pages serves it at /terra/.
+name: pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Node.js 22
+        run: |
+          set -euo pipefail
+          ver="22.18.0"
+          curl -fsSL "https://nodejs.org/dist/v${ver}/node-v${ver}-linux-x64.tar.xz" -o /tmp/node.txz
+          sudo tar -C /usr/local --strip-components=1 -xJf /tmp/node.txz
+          node --version
+
+      - name: Build the site
+        working-directory: apps/web
+        env:
+          VITE_BASE: /terra/
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run build
+          cp dist/index.html dist/404.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

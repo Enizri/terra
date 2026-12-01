@@ -24,6 +24,7 @@ function apiProxy(): ProxyOptions {
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: process.env.VITE_BASE || '/',
   plugins: [react()],
   // Only .test.tsx: the pure-logic .test.ts files run on `node --test`, which
   // vitest does not intercept.

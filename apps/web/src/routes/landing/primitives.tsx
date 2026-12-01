@@ -2,6 +2,7 @@ import { AnimatePresence, motion, type Transition } from "motion/react";
 import { useImperativeHandle, useState, type ReactNode, type Ref } from "react";
 import { RepoDiagram } from "../../features/architecture-map";
 import { rise, spring } from "../../shared/motion";
+import { publicPath } from "../../shared/publicPath.ts";
 import { ArrowIcon, MotionLink, TerraMark } from "../../shared/site/marks";
 import { diagramEdges, diagramGroups, diagramNodes, type DiagramNode } from "./data";
 import {
@@ -156,7 +157,7 @@ export function ComponentTile({
     >
       {icon === "github" ? (
         <img
-          src="/images/logos/github-mark.svg"
+          src={publicPath("/images/logos/github-mark.svg")}
           alt=""
           className="sh-tile__github"
           draggable={false}

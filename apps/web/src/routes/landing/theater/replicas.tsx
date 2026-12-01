@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { publicPath } from "../../../shared/publicPath.ts";
 import { users } from "../data";
 /* ---------- replicas ---------- */
 
@@ -91,7 +92,7 @@ function MemosRail({ active }: { active: "home" | "explore" }) {
     <nav className="rp-rail" aria-label="Terra">
       <div className="rp-rail__top">
         <span className="rp-rail__logo" data-sel="logo" data-sel-label="Terra logo">
-          <img src="/images/memos/logo.webp" alt="" width={36} height={36} draggable={false} />
+          <img src={publicPath("/images/memos/logo.webp")} alt="" width={36} height={36} draggable={false} />
         </span>
         <span
           className={`rp-rail__item${active === "home" ? " is-active" : ""}`}
