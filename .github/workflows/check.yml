@@ -25,12 +25,14 @@ jobs:
           echo "/usr/local/go/bin" >> "$GITHUB_PATH"
           echo "GOROOT=/usr/local/go" >> "$GITHUB_ENV"
 
-      - name: Install Python 3.12
+      - name: Install Python
         run: |
           set -euo pipefail
+          # ubuntu-latest is 26.04 and no longer ships a python3.12 package.
+          # The analyzer accepts any Python 3.11 or newer.
           sudo apt-get update
-          sudo apt-get install -y python3.12 python3.12-venv
-          sudo ln -sfn "$(command -v python3.12)" /usr/local/bin/python3
+          sudo apt-get install -y python3 python3-venv
+          python3 -c 'import sys; assert sys.version_info >= (3, 11), sys.version'
           python3 --version
 
       - name: Install Node.js 22

@@ -52,7 +52,7 @@ Run everything from the repository root.
 | Prerequisite | Version |
 |---|---|
 | Go | 1.25+ (exact version in `backend/api/go.mod`) |
-| Python | 3.11+ with venv; CI uses 3.12 |
+| Python | 3.11+ with venv |
 | Node.js | 22.18+ with npm |
 | CMake + C++ compiler | Only for the local `llama-cpp-python` runtime |
 | Docker with Compose | Optional, for the container stack |

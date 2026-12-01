@@ -25,7 +25,7 @@ Keep your branch rebased onto (or merged with) the latest `staging` before askin
 | Tool | Version | Notes |
 |---|---|---|
 | Go | 1.25+ | see `backend/api/go.mod` |
-| Python | ≥3.11 (CI uses 3.12) | analyzer venv |
+| Python | ≥3.11 | analyzer venv |
 | Node | 22 | web |
 | Docker | optional | Compose / preview |
 | cmake + C++ compiler | for local LLM | `make venv-local` |
