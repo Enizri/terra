@@ -256,7 +256,7 @@ export const copy = {
     "ONE MAP OF YOUR REPO · ASK IT ANYTHING · SHIP ON THE FLY · ",
   ].join(""),
   heroCta: {
-    primary: { label: "Get started", href: "/new" },
+    primary: { label: "Request demo", href: "/new" },
     secondary: { label: "See how teams use Terra", href: "#power" },
   },
   /** Capture of one full pass of the scripted hero's inner card: scan, map,
@@ -345,7 +345,7 @@ export const faq = {
 
 export const footer = {
   headline: ["One map of", "your repo."],
-  cta: { label: "Get started", href: "/new" },
+  cta: { label: "Request demo", href: "/new" },
   tagline: "One map of your repo. A human approves every merge.",
   /** `#` is a placeholder the click handler swallows — a page that does not
       exist yet. A leading `/` is a real route; only an absolute URL leaves the

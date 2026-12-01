@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes } from "react-router-dom";
+import { DemoRequestProvider } from "../shared/site/DemoRequest";
 import AboutPage from "../routes/about/AboutPage";
 import TerraLanding from "../routes/landing/TerraLanding";
 import Workspace from "../routes/workspace/Workspace";
@@ -13,7 +14,7 @@ function NewSession() {
 
 export default function App() {
   return (
-    <>
+    <DemoRequestProvider>
       <HeroPixelField />
       <Routes>
         <Route path="/" element={<TerraLanding />} />
@@ -22,6 +23,6 @@ export default function App() {
         <Route path="/new/s/:slug" element={<Workspace />} />
         <Route path="*" element={<Navigate replace to="/" />} />
       </Routes>
-    </>
+    </DemoRequestProvider>
   );
 }

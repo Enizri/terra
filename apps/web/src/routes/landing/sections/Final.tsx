@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
+import { useRequestDemo } from "../../../shared/site/DemoRequest";
 import { footer, IMG } from "../data";
 import { CircleArrowIcon } from "../primitives";
 
 /** Closing card: headline and CTA over the docked globe, links along the floor. */
 export function Final() {
+  const requestDemo = useRequestDemo();
   return (
     <footer className="terra-finale">
       <div className="terra-finale__floor gx-journey__footer-dock" aria-hidden>
@@ -48,10 +50,10 @@ export function Final() {
             <br />
             {footer.headline[1]}
           </h2>
-          <Link className="terra-finale__cta" to={footer.cta.href}>
+          <button className="terra-finale__cta" type="button" onClick={requestDemo}>
             {footer.cta.label}
             <CircleArrowIcon />
-          </Link>
+          </button>
         </div>
         <div className="terra-finale__cols">
           {footer.cols.map((col) => (

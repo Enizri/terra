@@ -328,7 +328,8 @@
   pointer-events: none;
 }
 
-.terra-finale a {
+.terra-finale a,
+.terra-finale button {
   pointer-events: auto;
 }
 
@@ -539,22 +540,27 @@
   color: var(--wl-bg, #f9f9fb);
 }
 
-.sh-root a.terra-finale__cta {
+.sh-root a.terra-finale__cta,
+.sh-root button.terra-finale__cta {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   margin-top: 14px;
   padding: 14px 26px;
+  border: 0;
   border-radius: 999px;
   background: #f9f9fb;
   color: #141510;
+  font-family: inherit;
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.01em;
   text-decoration: none;
+  cursor: pointer;
 }
 
-.sh-root a.terra-finale__cta:hover {
+.sh-root a.terra-finale__cta:hover,
+.sh-root button.terra-finale__cta:hover {
   filter: brightness(0.96);
   color: #141510;
 }

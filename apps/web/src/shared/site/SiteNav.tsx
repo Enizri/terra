@@ -1,7 +1,8 @@
 import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowIcon, MotionLink, TerraMark } from "./marks";
+import { useRequestDemo } from "./DemoRequest";
+import { ArrowIcon, TerraMark } from "./marks";
 
 const navCollapseSpring = {
   type: "spring",
@@ -72,6 +73,7 @@ function NavAnchor({ href, label, current }: NavLink) {
  *  back to `/`. */
 export function SiteNav({ home, links }: { home: string; links: NavLink[] }) {
   const collapsed = useNavCollapse();
+  const requestDemo = useRequestDemo();
   const reduce = useReducedMotion();
   const transition = reduce ? { duration: 0 } : navCollapseSpring;
   const showLinks = !collapsed;
@@ -112,13 +114,9 @@ export function SiteNav({ home, links }: { home: string; links: NavLink[] }) {
           ))}
         </motion.div>
         <div className="sh-nav__slot">
-          <MotionLink
-            className="sh-btn sh-btn--nav"
-            to="/new"
-            whileTap={reduce ? undefined : { scale: 0.98 }}
-          >
-            Try it <ArrowIcon />
-          </MotionLink>
+          <button className="sh-btn sh-btn--nav" type="button" onClick={requestDemo}>
+            Request demo <ArrowIcon />
+          </button>
         </div>
       </div>
     </nav>

@@ -104,6 +104,25 @@ const TRAIL_END_Y_FALLBACK = -160;
 /** Sideways nudge on the trail's end so the arrow sits over the drop target. */
 const TRAIL_END_X = 0;
 
+/** Chevron whose opening is split by the stroke, so the line hits the middle of the arrow. */
+function pencilArrow(
+  tipX: number,
+  tipY: number,
+  dirX: number,
+  dirY: number,
+  back: number,
+  spread: number,
+) {
+  const len = Math.hypot(dirX, dirY) || 1;
+  const ux = dirX / len;
+  const uy = dirY / len;
+  const px = -uy;
+  const py = ux;
+  const bx = tipX - ux * back;
+  const by = tipY - uy * back;
+  return `M ${bx + px * spread} ${by + py * spread} L ${tipX} ${tipY} L ${bx - px * spread} ${by - py * spread}`;
+}
+
 /** Pencil trail from the right-parked GitHub card into the video / drop frame. */
 function DragTrail({
   start,
@@ -126,18 +145,24 @@ function DragTrail({
   const ey = endY;
   const midX = sx * 0.55;
   const midY = (sy + ey) * 0.55;
-  const arrowD =
-    `M ${TRAIL_END_X - 13} ${ey - 16}` +
-    ` L ${TRAIL_END_X} ${ey}` +
-    ` L ${TRAIL_END_X + 12} ${ey - 19}`;
+  const tipX = TRAIL_END_X;
+  const tipY = ey;
+  // Final stretch is a straight run into the drop window. The arrow is split
+  // by that same direction, so the pencil hits the middle of the head.
+  const fromX = midX;
+  const fromY = midY + 28;
+  const dirX = tipX - fromX;
+  const dirY = tipY - fromY;
+  const arrowD = pencilArrow(tipX, tipY, dirX, dirY, 18, 11);
+  const arrowSketch = pencilArrow(tipX, tipY, dirX, dirY, 14, 7);
   const d =
     `M ${sx} ${sy}` +
     // Compact hand-drawn loop under the smaller tile — bias left so resize never clips it.
     ` C ${sx + 14} ${sy + 28}, ${sx - 6} ${sy + 76}, ${sx - 26} ${sy + 86}` +
     ` C ${sx - 48} ${sy + 98}, ${sx - 38} ${sy + 54}, ${sx - 8} ${sy + 68}` +
-    // Long swoop left and down into the video frame.
-    ` C ${sx + 24} ${sy + 108}, ${midX + 24} ${midY}, ${midX} ${midY + 28}` +
-    ` C ${sx * 0.22} ${ey - 90}, ${TRAIL_END_X + 18} ${ey - 36}, ${TRAIL_END_X} ${ey}`;
+    // Long swoop, then a straight shot whose centerline is the arrow's axis.
+    ` C ${sx + 24} ${sy + 108}, ${midX + 24} ${midY}, ${fromX} ${fromY}` +
+    ` C ${fromX + dirX * 0.35} ${fromY + dirY * 0.35}, ${tipX - dirX * 0.35} ${tipY - dirY * 0.35}, ${tipX} ${tipY}`;
   // The line draws itself as the card travels, staying TRAIL_LEAD ahead so it
   // reads as leading the card in rather than trailing behind it.
   const drawn = useTransform(progress, (p) =>
@@ -168,7 +193,7 @@ function DragTrail({
         {/* Hand-drawn arrowhead, sketched twice like a real pencil stroke. */}
         <motion.g style={{ opacity: arrowOpacity }}>
           <path d={arrowD} {...stroke} strokeWidth={3.2} />
-          <path d={`M -10 ${ey - 20} L 1 ${ey - 3}`} {...stroke} strokeWidth={1.8} opacity={0.7} />
+          <path d={arrowSketch} {...stroke} strokeWidth={1.8} opacity={0.7} />
         </motion.g>
       </g>
     </motion.svg>

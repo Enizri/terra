@@ -18,13 +18,14 @@ const col = (title: string) => {
   return found!;
 };
 
-test("no account column — sign-in lives on the CTA, not the footer", () => {
+test("no account column — the headline CTA asks for a demo", () => {
   assert.equal(
     footer.cols.some((c) => c.title === "Account"),
     false,
   );
-  // The one way in is still the headline CTA.
-  assert.equal(footer.cta.href, "/new");
+  assert.equal(footer.cta.label, "Request demo");
+  assert.match(finalSource, /useRequestDemo/);
+  assert.match(finalSource, /<button className="terra-finale__cta"/);
 });
 
 test("product is the changelog, about us, and the repo", () => {
