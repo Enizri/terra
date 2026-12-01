@@ -4,6 +4,8 @@
 
 ### See the whole codebase. Then ask it anything.
 
+**[See the live site](https://enizri.github.io/terra/)**
+
 Terra turns any GitHub repository into a readable architecture map — the main
 components, how they connect, and the source files that prove it. Then you can
 ask the map questions and run the software.
