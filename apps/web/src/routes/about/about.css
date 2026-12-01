@@ -70,23 +70,6 @@
   white-space: nowrap;
 }
 
-.sh-root--about .ab-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 40px;
-  padding: 14px 22px;
-  border-radius: var(--sh-radius-pill);
-  background: #141510;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 500;
-}
-
-.sh-root--about .ab-cta:hover { background: #34352f; }
-.ab-cta svg { width: 18px; height: 18px; flex: none; }
-
 .sh-root--about a:focus-visible {
   outline: 2px solid var(--sh-ink);
   outline-offset: 5px;

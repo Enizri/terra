@@ -22,5 +22,6 @@ test("every destination on the page is a route, not a reloading anchor", () => {
   // would be a dead link and a bare <a href="/new"> a full page reload.
   assert.doesNotMatch(page, /href="/);
   assert.doesNotMatch(page, /"#/);
-  assert.match(page, /<Link className="ab-cta" to="\/new">/);
+  assert.doesNotMatch(page, /Explore a repository/);
+  assert.match(page, /<Link to="\/"/);
 });
