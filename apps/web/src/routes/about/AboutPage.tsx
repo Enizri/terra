@@ -5,7 +5,6 @@ import "./about.css";
 import { MotionConfig } from "motion/react";
 import { useLayoutEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowIcon } from "../../shared/site/marks";
 import { SiteNav } from "../../shared/site/SiteNav";
 
 const NAV_LINKS = [
@@ -91,10 +90,6 @@ export default function AboutPage() {
                 approves the merge.
               </p>
             </section>
-
-            <Link className="ab-cta" to="/new">
-              Explore a repository <ArrowIcon />
-            </Link>
           </article>
         </main>
 
