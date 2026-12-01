@@ -77,7 +77,10 @@ test("the globe is grabbed and spun, with no hover effects left", () => {
     "utf8",
   );
   assert.match(footerCss, /\.terra-finale \{[\s\S]*?pointer-events: none/);
-  assert.match(footerCss, /\.terra-finale a \{\s*pointer-events: auto/);
+  assert.match(
+    footerCss,
+    /\.terra-finale a,\s*\.terra-finale button \{\s*pointer-events: auto/,
+  );
   assert.doesNotMatch(css, /#101116/);
 });
 
